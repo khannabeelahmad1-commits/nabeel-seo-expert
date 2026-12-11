@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title="Blog | Nabeel Ahmad Khan — SEO Expert in Haripur & Islamabad"
+  description="Practical local SEO advice for businesses in Haripur and Islamabad: Google Business Profile, Google Maps ranking, reviews and getting more calls from Google."
+>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Blog</span>
+      <h1 class="sec-title">SEO advice for local businesses</h1>
+      <p class="sec-sub" style="margin-bottom:44px">Simple, practical guides on getting found on Google — written for business owners, not for other SEOs.</p>
+      <div class="blog-grid">
+        {posts.map((post) => (
+          <a class="card blog-card" href={`/blog/${post.id}/`}>
+            {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" />}
+            <div class="blog-meta">{fmt(post.data.date)}</div>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+            <div style="margin-top:14px">{post.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

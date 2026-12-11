@@ -1,0 +1,117 @@
+backend:
+  name: github
+  repo: khannabeelahmad1-commits/nabeel-seo-expert
+  branch: main
+  # Decap needs an OAuth proxy for GitHub login on a static site.
+  # Set base_url to your deployed OAuth proxy (see README "Decap admin login").
+  # base_url: https://your-oauth-proxy.example.com
+  # auth_endpoint: auth
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: Blog Posts
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, hint: "One or two sentences shown in Google and on the blog list." }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Tags, name: tags, widget: list, default: [] }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: settings
+    label: Site Settings
+    files:
+      - label: Homepage & Contact
+        name: site
+        file: src/data/site.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Role, name: role, widget: string }
+          - { label: Phone (display), name: phoneDisplay, widget: string }
+          - { label: Phone (international, digits only), name: phoneIntl, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: LinkedIn URL, name: linkedin, widget: string }
+          - { label: Google rating, name: rating, widget: string }
+          - { label: Review count, name: reviewCount, widget: string }
+          - { label: Hero badge, name: heroBadge, widget: string }
+          - { label: Hero heading start, name: heroHeadingStart, widget: string }
+          - { label: Hero heading highlight, name: heroHeadingHighlight, widget: string }
+          - { label: Hero heading end, name: heroHeadingEnd, widget: string }
+          - { label: Hero subtext, name: heroSubtext, widget: text }
+          - label: Hero points
+            name: heroPoints
+            widget: list
+            field: { label: Point, name: point, widget: string }
+          - { label: Services title, name: servicesTitle, widget: string }
+          - { label: Services subtitle, name: servicesSub, widget: text }
+          - label: Services
+            name: services
+            widget: list
+            fields:
+              - { label: Icon (emoji), name: icon, widget: string }
+              - { label: Service image (optional, replaces icon), name: image, widget: image, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Points
+                name: points
+                widget: list
+                field: { label: Point, name: point, widget: string }
+          - { label: About title, name: aboutTitle, widget: string }
+          - { label: About text, name: aboutText, widget: text }
+          - label: About points
+            name: aboutPoints
+            widget: list
+            fields:
+              - { label: Bold part, name: bold, widget: string }
+              - { label: Text, name: text, widget: string }
+          - label: FAQs
+            name: faqs
+            widget: list
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+          - { label: "SEO title (Google tab title)", name: seoTitle, widget: string }
+          - { label: "SEO description (Google snippet)", name: seoDescription, widget: text }
+          - { label: Hero image (optional), name: heroImage, widget: image, required: false }
+          - { label: "Hero button 1 label (WhatsApp)", name: heroButton1Label, widget: string }
+          - { label: "Hero button 2 label (Call)", name: heroButton2Label, widget: string }
+          - { label: "Top menu button label", name: navButtonLabel, widget: string }
+          - { label: About image (optional), name: aboutImage, widget: image, required: false }
+          - { label: Rating text under stars, name: ratingText, widget: text }
+          - label: About stats (3 boxes)
+            name: aboutStats
+            widget: list
+            fields:
+              - { label: Big text, name: value, widget: string }
+              - { label: Small label, name: label, widget: string }
+          - { label: Process heading, name: processTitle, widget: string }
+          - { label: Process subtitle, name: processSub, widget: text }
+          - label: Process steps (add/remove)
+            name: processSteps
+            widget: list
+            fields:
+              - { label: Step title, name: title, widget: string }
+              - { label: Step text, name: text, widget: text }
+          - { label: "Call-to-action heading", name: ctaTitle, widget: string }
+          - { label: "Call-to-action text", name: ctaText, widget: text }
+          - { label: "Call-to-action button label", name: ctaButtonLabel, widget: string }
+          - { label: Contact heading, name: contactTitle, widget: string }
+          - { label: Contact subtitle, name: contactSub, widget: text }
+          - { label: Footer text, name: footerText, widget: string }
+          - label: Social links (add/remove)
+            name: socialLinks
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+          - { label: Monthly reporting heading, name: reportingTitle, widget: string }
+          - { label: Monthly reporting text, name: reportingText, widget: text }
+          - { label: Monthly reporting button, name: reportingButtonLabel, widget: string }
+          - { label: Blog section heading, name: blogTitle, widget: string }
+          - { label: Blog section subtitle, name: blogSub, widget: text }

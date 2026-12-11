@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 2);
+const wa = `https://wa.me/${site.phoneIntl}?text=${encodeURIComponent('Assalam-o-Alaikum, I need SEO help for my business.')}`;
+const waFree = `https://wa.me/${site.phoneIntl}?text=${encodeURIComponent('Assalam-o-Alaikum, please check my business on Google.')}`;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title={site.seoTitle}
+  description={site.seoDescription}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="stars">★★★★★</span> {site.heroBadge}</span>
+      <h1>{site.heroHeadingStart} <span class="grad">{site.heroHeadingHighlight}</span> {site.heroHeadingEnd}</h1>
+      <p class="lead">{site.heroSubtext}</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener">{site.heroButton1Label}</a>
+        <a class="btn btn-ghost" href={`tel:+${site.phoneIntl}`}>{site.heroButton2Label}</a>
+      </div>
+      <div class="hero-points">
+        {site.heroPoints.map((p) => <span>{p}</span>)}
+      </div>
+      {site.heroImage && <img src={site.heroImage} alt={site.name} style="width:100%;border-radius:20px;margin-top:44px" />}
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <span class="kicker">Services</span>
+      <h2 class="sec-title">{site.servicesTitle}</h2>
+      <p class="sec-sub" style="margin-bottom:44px">{site.servicesSub}</p>
+      <div class="grid grid-3">
+        {site.services.map((s) => (
+          <div class="card">
+            {s.image ? <img src={s.image} alt={s.title} style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:18px" /> : <div class="icon">{s.icon}</div>}
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+        <div>
+          <h3 style="margin-bottom:6px">{site.reportingTitle}</h3>
+          <p>{site.reportingText}</p>
+        </div>
+        <a class="btn btn-ghost" href="#contact">{site.reportingButtonLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="background:rgba(255,255,255,.015);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">About</span>
+        <h2 class="sec-title">{site.aboutTitle}</h2>
+        <p class="sec-sub">{site.aboutText}</p>
+        <ul class="check-list">
+          {site.aboutPoints.map((p) => <li><b>{p.bold}</b> {p.text}</li>)}
+        </ul>
+      </div>
+      {site.aboutImage && <img src={site.aboutImage} alt={site.name} style="width:100%;border-radius:20px;margin-bottom:20px" />}
+      <div class="stat-box">
+        <div class="big">{site.rating}</div>
+        <div class="stars">★★★★★</div>
+        <p>{site.ratingText}</p>
+        <div class="stat-row">
+          {site.aboutStats.map((st) => <div><b>{st.value}</b><span>{st.label}</span></div>)}
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2 class="sec-title">{site.processTitle}</h2>
+      <p class="sec-sub" style="margin-bottom:44px">{site.processSub}</p>
+      <div class="steps">
+        {site.processSteps.map((st, i) => (
+          <div class="step"><div class="num">{String(i + 1).padStart(2, '0')}</div><h3>{st.title}</h3><p>{st.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST BLOG POSTS -->
+  {posts.length > 0 && (
+    <section id="blog" style="padding-top:0">
+      <div class="wrap">
+        <span class="kicker">Blog</span>
+        <h2 class="sec-title">{site.blogTitle}</h2>
+        <p class="sec-sub" style="margin-bottom:44px">{site.blogSub}</p>
+        <div class="blog-grid">
+          {posts.map((post) => (
+            <a class="card blog-card" href={`/blog/${post.id}/`}>
+              {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" />}
+              <div class="blog-meta">{fmt(post.data.date)}</div>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+        <p style="margin-top:28px"><a class="btn btn-ghost" href="/blog/">Read all articles</a></p>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>{site.ctaTitle}</h2>
+        <p>{site.ctaText}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+          <a class="btn btn-wa" href={waFree} target="_blank" rel="noopener">{site.ctaButtonLabel}</a>
+          <a class="btn btn-ghost" href={`tel:+${site.phoneIntl}`}>Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:820px">
+      <span class="kicker">FAQ</span>
+      <h2 class="sec-title" style="margin-bottom:36px">Common questions</h2>
+      <div class="faq">
+        {site.faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:rgba(255,255,255,.015);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <span class="kicker">Contact</span>
+      <h2 class="sec-title">{site.contactTitle}</h2>
+      <p class="sec-sub" style="margin-bottom:44px">{site.contactSub}</p>
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <div class="icon">💬</div>
+          <p>WhatsApp (fastest)</p>
+          <a class="big-link" href={`https://wa.me/${site.phoneIntl}`} target="_blank" rel="noopener">{site.phoneDisplay}</a>
+        </div>
+        <div class="card contact-card">
+          <div class="icon">📞</div>
+          <p>Call me</p>
+          <a class="big-link" href={`tel:+${site.phoneIntl}`}>{site.phoneDisplay}</a>
+        </div>
+        <div class="card contact-card">
+          <div class="icon">✉️</div>
+          <p>Email</p>
+          <a class="big-link" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--muted);margin-top:30px">Serving <b style="color:var(--white)">Haripur</b> &amp; <b style="color:var(--white)">Islamabad</b> · Online appointments · Open 24 hours · <a href={site.linkedin} target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700">LinkedIn</a></p>
+    </div>
+  </section>
+</Base>

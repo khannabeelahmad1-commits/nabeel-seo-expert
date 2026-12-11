@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  image?: string;
+  schema?: object;
+}
+const { title, description, ogType = 'website', image, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const wa = `https://wa.me/${site.phoneIntl}?text=${encodeURIComponent('Assalam-o-Alaikum, I need SEO help for my business.')}`;
+const defaultSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${site.name} — ${site.role}`,
+  description: 'SEO services in Haripur and Islamabad: local SEO, Google Business Profile optimization, technical SEO audits, on-page SEO, keyword research, link building, AI search visibility and monthly SEO reporting.',
+  url: Astro.site?.href,
+  telephone: `+${site.phoneIntl}`,
+  email: site.email,
+  priceRange: '$$',
+  openingHours: 'Mo-Su 00:00-24:00',
+  areaServed: [
+    { '@type': 'City', name: 'Haripur' },
+    { '@type': 'City', name: 'Islamabad' },
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: 'Haripur', addressCountry: 'PK' },
+  sameAs: [site.linkedin],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating, reviewCount: site.reviewCount },
+  founder: { '@type': 'Person', name: site.name, jobTitle: site.role },
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content="index, follow">
+<meta name="author" content={site.name}>
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:site_name" content={`${site.name} — ${site.role}`}>
+{image && <meta property="og:image" content={new URL(image, Astro.site).href}>}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(schema ?? defaultSchema)} />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">
+      <span class="logo-mark">N</span>
+      <span>{site.name}<small>{site.role}</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/#services">Services</a>
+      <a href="/#about">About</a>
+      <a href="/#process">Process</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="btn btn-wa btn-nav" href={wa} target="_blank" rel="noopener">{site.navButtonLabel}</a>
+  </div>
+</header>
+<main id="top">
+  <slot />
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="/">
+        <span class="logo-mark">N</span>
+        <span>{site.name}<small>{site.role}</small></span>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:24px;font-weight:600">
+        <a href="/#services">Services</a>
+        <a href="/#about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        {site.socialLinks.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+      </nav>
+    </div>
+    <div class="copy">
+      <span>{site.footerText}</span>
+      <span>★★★★★ {site.rating} on Google ({site.reviewCount} reviews)</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href={wa} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+</body>
+</html>

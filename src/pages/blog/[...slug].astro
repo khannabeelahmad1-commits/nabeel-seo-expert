@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  author: { '@type': 'Person', name: site.name, jobTitle: site.role },
+  publisher: { '@type': 'Person', name: site.name },
+  mainEntityOfPage: url,
+  ...(post.data.image ? { image: new URL(post.data.image, Astro.site).href } : {}),
+};
+const wa = `https://wa.me/${site.phoneIntl}?text=${encodeURIComponent('Assalam-o-Alaikum, I need SEO help for my business.')}`;
+---
+<Base title={`${post.data.title} | ${site.name}`} description={post.data.description} ogType="article" image={post.data.image} schema={schema}>
+  <section>
+    <div class="wrap post">
+      <a href="/blog/" style="color:var(--accent2);font-weight:700">← All articles</a>
+      <h1>{post.data.title}</h1>
+      <div class="blog-meta">{fmt(post.data.date)} · by {site.name}</div>
+      <div>{post.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+      {post.data.image && <img class="hero-img" src={post.data.image} alt={post.data.title} />}
+      <article class="prose">
+        <Content />
+      </article>
+      <div class="cta-band" style="margin-top:56px">
+        <h2>Want more calls from Google?</h2>
+        <p>Send me your business name on WhatsApp and I'll take a free first look at your Google presence — no obligation.</p>
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

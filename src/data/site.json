@@ -1,0 +1,199 @@
+{
+  "aboutPoints": [
+    {
+      "bold": "Local first:",
+      "text": "Google Maps and \"near me\" searches are where local customers decide."
+    },
+    {
+      "bold": "Honest reporting:",
+      "text": "real numbers every month — rankings, traffic and calls."
+    },
+    {
+      "bold": "No spam tactics:",
+      "text": "clean backlinks and content that lasts, nothing that risks your profile."
+    },
+    {
+      "bold": "Direct access:",
+      "text": "you talk to me, not a sales team. Call or WhatsApp any time."
+    }
+  ],
+  "aboutText": "I'm an SEO expert based in Haripur, serving businesses in Haripur and Islamabad — and clients online wherever they are. My work is simple: help good local businesses get found on Google, so the phone rings more often.",
+  "aboutTitle": "Assalam-o-Alaikum, I'm Nabeel Ahmad Khan",
+  "email": "khannabeelahmad1@gmail.com",
+  "faqs": [
+    {
+      "a": "Local SEO improvements on Google Maps can start showing within a few weeks, while website rankings usually build over 2–4 months. Anyone promising instant #1 rankings is not being honest — I report real movement every month so you can see progress yourself.",
+      "q": "How long does SEO take to show results?"
+    },
+    {
+      "a": "Yes. Haripur and Islamabad are my local service areas, but all appointments are online, so I work with businesses anywhere in Pakistan and abroad.",
+      "q": "Do you work with businesses outside Haripur and Islamabad?"
+    },
+    {
+      "a": "Just your business name and, if you have one, your website link. I'll do a free first check of your Google profile and competitors, then share a plan and quote before any paid work begins.",
+      "q": "What do you need from me to start?"
+    },
+    {
+      "a": "It depends on your market and how much work is needed, so I quote after the free audit — a fixed price, agreed before we start. Message me on WhatsApp for a quote for your business.",
+      "q": "How much does it cost?"
+    },
+    {
+      "a": "Yes — AI search visibility is part of my service. I check how your business appears in ChatGPT and Google AI Overviews and structure your content and profiles so AI tools can find and recommend you.",
+      "q": "Can you help my business appear in ChatGPT and AI answers?"
+    },
+    {
+      "a": "Call or WhatsApp +92 315 9815024, or email khannabeelahmad1@gmail.com. I'm available 24 hours for online appointments.",
+      "q": "How do I contact you?"
+    }
+  ],
+  "heroBadge": "5.0 rated on Google · 7 reviews",
+  "heroHeadingEnd": "— get found on Google, get more calls.",
+  "heroHeadingHighlight": "Haripur & Islamabad",
+  "heroHeadingStart": "SEO Expert in",
+  "heroPoints": [
+    "Serving Haripur & Islamabad",
+    "Online appointments",
+    "Open 24 hours"
+  ],
+  "heroSubtext": "I help local businesses rank higher on Google Search and Google Maps, so nearby customers find you first — not your competitors. Local SEO, Google Business Profile optimization, technical SEO and AI search visibility, done properly and reported clearly every month.",
+  "linkedin": "https://www.linkedin.com/in/nabeel-ahmad-khan-1a8a9b2b7",
+  "name": "Nabeel Ahmad Khan",
+  "phoneDisplay": "+92 315 9815024",
+  "phoneIntl": "923159815024",
+  "rating": "5.0",
+  "reviewCount": "7",
+  "role": "SEO Expert",
+  "services": [
+    {
+      "icon": "📍",
+      "points": [
+        "Google Business Profile setup & optimization",
+        "Categories, services, photos & posts",
+        "Reviews strategy & replies",
+        "Citations & NAP consistency"
+      ],
+      "text": "Rank in the Google Map Pack when nearby customers search for what you sell.",
+      "title": "Local SEO & Google Business Profile",
+      "image": ""
+    },
+    {
+      "icon": "🔍",
+      "points": [
+        "Indexing, crawl & site structure issues",
+        "Speed & Core Web Vitals",
+        "Duplicate content & cannibalisation",
+        "Clear fix list, in priority order"
+      ],
+      "text": "A full check of your website to find and fix what is holding your rankings back.",
+      "title": "Technical SEO Audit",
+      "image": ""
+    },
+    {
+      "icon": "✍️",
+      "points": [
+        "Titles, headings & meta descriptions",
+        "Service & location pages",
+        "Internal linking",
+        "Schema markup (LocalBusiness, FAQ)"
+      ],
+      "text": "Pages written and structured around the exact searches your customers make.",
+      "title": "On-Page SEO",
+      "image": ""
+    },
+    {
+      "icon": "🎯",
+      "points": [
+        "Local keyword mapping by service & area",
+        "Competitor keyword gaps",
+        "Content plan built on search data"
+      ],
+      "text": "Find the searches worth winning — real demand, realistic competition, buying intent.",
+      "title": "Keyword Research",
+      "image": ""
+    },
+    {
+      "icon": "🔗",
+      "points": [
+        "Local citations & directories",
+        "Blog & profile backlinks",
+        "Guest post outreach",
+        "Toxic link checks"
+      ],
+      "text": "Clean, relevant backlinks that build authority — no spam networks, no shortcuts.",
+      "title": "Link Building & Backlinks",
+      "image": ""
+    },
+    {
+      "icon": "🤖",
+      "points": [
+        "AI Overview & ChatGPT visibility checks",
+        "Content structured for AI answers",
+        "Entity & brand signal building"
+      ],
+      "text": "Customers now ask ChatGPT and Google AI Overviews. Make sure your business is the answer.",
+      "title": "AI Search Visibility",
+      "image": ""
+    }
+  ],
+  "servicesSub": "Every service below is work I do hands-on for local businesses. No packages full of filler — just the things that move your visibility, calls and enquiries.",
+  "servicesTitle": "SEO services that bring customers, not just rankings",
+  "seoTitle": "SEO Expert in Haripur & Islamabad | Nabeel Ahmad Khan",
+  "seoDescription": "Nabeel Ahmad Khan is an SEO expert serving Haripur and Islamabad. Local SEO, Google Business Profile optimization, technical SEO audits, keyword research, link building and AI search visibility. Rated 5.0 on Google. Call or WhatsApp +92 315 9815024.",
+  "heroImage": "",
+  "heroButton1Label": "Chat on WhatsApp",
+  "heroButton2Label": "Call +92 315 9815024",
+  "navButtonLabel": "WhatsApp Me",
+  "aboutImage": "",
+  "aboutStats": [
+    {
+      "value": "Haripur",
+      "label": "Home base"
+    },
+    {
+      "value": "Islamabad",
+      "label": "Service area"
+    },
+    {
+      "value": "24 hours",
+      "label": "Open every day"
+    }
+  ],
+  "ratingText": "Google rating from 7 client reviews on my Google Business Profile.",
+  "processTitle": "A simple, clear process",
+  "processSub": "No long contracts to start. We begin with a free look at where you stand today.",
+  "processSteps": [
+    {
+      "title": "Free audit",
+      "text": "I check your Google profile, website and competitors, and show you exactly where customers are being missed."
+    },
+    {
+      "title": "Clear plan & quote",
+      "text": "You get a plain-language plan and a fixed quote before any work starts. No surprises."
+    },
+    {
+      "title": "Fix & build",
+      "text": "Profile optimization, on-page fixes, content and clean backlinks — done step by step, with updates."
+    },
+    {
+      "title": "Monthly report",
+      "text": "Rankings, traffic and calls reported every month, with the next steps clearly listed."
+    }
+  ],
+  "ctaTitle": "Want more calls from Google?",
+  "ctaText": "Send me your business name on WhatsApp and I'll take a free first look at your Google presence — no obligation.",
+  "ctaButtonLabel": "Get a free first look",
+  "contactTitle": "Let's talk about your business",
+  "contactSub": "Fastest reply is on WhatsApp. Tell me your business name and city, and I'll take it from there.",
+  "footerText": "© 2026 Nabeel Ahmad Khan — SEO Expert in Haripur & Islamabad.",
+  "socialLinks": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/nabeel-ahmad-khan-1a8a9b2b7"
+    }
+  ],
+  "reportingTitle": "📊 Monthly SEO Reporting",
+  "reportingText": "Every month you get a clear report: rankings, traffic, calls, what was done and what is next. No jargon, no hiding.",
+  "reportingButtonLabel": "Ask for a sample report",
+  "blogTitle": "Latest from the blog",
+  "blogSub": "Practical SEO advice for local businesses in Haripur, Islamabad and beyond."
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nabeel-seo-expert-khannabeelahmad1-7467.vercel.app/sitemap.xml
